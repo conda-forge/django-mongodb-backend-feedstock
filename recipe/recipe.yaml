@@ -21,7 +21,7 @@ build:
 
 requirements:
   host:
-    - python 3.12.*
+    - python ${{ python_min }}.*
     - hatchling
     - hatch-requirements-txt >=0.4.1
     - pip
