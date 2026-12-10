@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-mongodb-backend
+  version: "6.1.0"
+  python_min: "3.12"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/django_mongodb_backend-${{ version }}.tar.gz
+  sha256: 95d834c3b758f5e47bd568cabb0b9181d97ca1a6dcbc14dcbfdcac35682aad76
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - hatch-requirements-txt >=0.4.1
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django <6.2,>=6.1
+    - pymongo <5.0,>=4.7
+    # - sphinx-copybutton
+    # - sphinx >=7
+    # - furo >=2025.7.19
+    # - sphinx-copybutton
+    # - sphinx >=7
+    # - furo >=2025.7.19
+    # - sphinx-copybutton
+    # - sphinx >=7
+    # - furo >=2025.7.19
+    # - sphinx-copybutton
+    # - sphinx >=7
+    # - furo >=2025.7.19
+    # - sphinx-copybutton
+    # - sphinx >=7
+    # - furo >=2025.7.19
+
+tests:
+- python:
+    imports:
+      - django_mongodb_backend
+    pip_check: true
+    python_version:
+      - ${{ python_min }}.*
+      - "*"
+
+about:
+  summary: Django MongoDB Backend
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://www.mongodb.com/docs/languages/python/django-mongodb/current/
+  repository: https://github.com/mongodb-labs/django-mongodb-backend
+
+extra:
+  recipe-maintainers:
+    - rxm7706
